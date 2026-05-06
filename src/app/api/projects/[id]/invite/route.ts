@@ -69,8 +69,7 @@ export async function POST(
       } 
     });
     
-    const senderEmail = project?.owner?.email;
-    const mail = await sendInvitationEmail(validated.email, token, project?.name || "Project", validated.role, senderEmail);
+    const mail = await sendInvitationEmail(validated.email, token, project?.name || "Project", validated.role);
 
     // In development, allow the flow to continue even if email fails
     if (!mail.sent) {
